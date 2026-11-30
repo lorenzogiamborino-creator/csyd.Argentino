@@ -4,719 +4,106 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#081824">
-  <meta name="description" content="Club Social y Deportivo Argentino de Mataderos. Historia, actividad deportiva y social, y visita a la sede de Albariño 2253.">
+  <meta name="description" content="Club Social y Deportivo Argentino de Mataderos. Historia, deporte y comunidad en Albariño 2253.">
   <title>Argentino de Mataderos · Pasión de barrio</title>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Argentino de Mataderos">
-  <meta property="og:description" content="Pasión de barrio. Corazón celeste.">
+  <meta property="og:title" content="Argentino de Mataderos · Pasión de barrio">
+  <meta property="og:description" content="Celeste y blanco. Orgullo de Mataderos desde 1932.">
   <meta property="og:image" content="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=85">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230d2a3a' stroke='%238ed8f7' stroke-width='3' d='M8 8h48v30L32 58 8 38z'/%3E%3Ctext x='32' y='36' text-anchor='middle' font-size='22' font-family='sans-serif' font-weight='bold' fill='white'%3EA%3C/text%3E%3C/svg%3E">
   <style>
-    :root {
-      --sky: #35aee8;
-      --sky2: #8ed8f7;
-      --ink: #07131d;
-      --deep: #091923;
-      --paper: #edf4f7;
-      --white: #f7fbfd;
-      --muted: #9db2bd;
-      --line: rgba(172,218,239,.16);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      overflow-x: hidden;
-      font-family: "DM Sans", sans-serif;
-      color: var(--white);
-      background: var(--ink);
-    }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; width: 100%; }
-
-    .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
-    .grain {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      pointer-events: none;
-      opacity: .035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
-    }
-
-    .nav {
-      position: fixed;
-      z-index: 15;
-      top: 18px;
-      left: 0;
-      width: 100%;
-      transition: .35s;
-    }
-    .nav-inner {
-      height: 72px;
-      padding: 0 18px 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      background: rgba(7,19,29,.66);
-      box-shadow: 0 18px 60px rgba(0,0,0,.18);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-    }
-    .nav.scrolled { top: 8px; }
-    .brand { display: flex; align-items: center; gap: 11px; }
-    .brand-mark {
-      width: 48px;
-      height: 48px;
-      border: 1px solid rgba(255,255,255,.25);
-      border-radius: 14px;
-      background: linear-gradient(145deg,rgba(53,174,232,.38),rgba(255,255,255,.08));
-      display: grid;
-      place-items: center;
-      box-shadow: inset 0 1px rgba(255,255,255,.25);
-    }
-    .brand-mark svg { width: 31px; }
-    .brand-name {
-      font-family: Oswald, sans-serif;
-      font-size: 17px;
-      letter-spacing: .08em;
-      line-height: .95;
-    }
-    .brand-name small {
-      display: block;
-      margin-top: 6px;
-      color: var(--sky2);
-      font-family: "DM Sans", sans-serif;
-      font-size: 9px;
-      letter-spacing: .28em;
-    }
-    .navlinks {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .navlinks > a:not(.nav-social) { color: #d9e7ed; transition: .2s; }
-    .navlinks > a:not(.nav-social):hover { color: var(--sky2); }
-    .nav-social {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 16px;
-      border: 1px solid rgba(142,216,247,.28);
-      border-radius: 999px;
-      background: rgba(53,174,232,.12);
-    }
-
-    .hero {
-      position: relative;
-      min-height: 760px;
-      height: 100svh;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      background: #07131d;
-    }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg,rgba(5,16,24,.96) 0%,rgba(7,22,32,.82) 42%,rgba(7,22,32,.22) 75%),
-        linear-gradient(0deg,var(--ink) 0%,transparent 28%),
-        url("https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1800&q=88") center 42%/cover no-repeat;
-      transform: scale(1.03);
-      animation: heroZoom 18s ease-out forwards;
-    }
-    .hero:after {
-      content: "";
-      position: absolute;
-      left: -10%;
-      bottom: -25%;
-      width: 65%;
-      height: 55%;
-      background: radial-gradient(ellipse,rgba(53,174,232,.16),transparent 66%);
-      filter: blur(20px);
-    }
-    @keyframes heroZoom { to { transform: scale(1); } }
-
-    .hero-content { position: relative; z-index: 2; padding-top: 80px; }
-    .kicker {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-transform: uppercase;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .22em;
-      color: var(--sky2);
-      margin-bottom: 22px;
-    }
-    .kicker:before { content: ""; width: 42px; height: 1px; background: var(--sky); }
-    h1,h2,h3 { margin: 0; font-family: Oswald, sans-serif; text-transform: uppercase; }
-    .hero h1 {
-      max-width: 760px;
-      font-size: clamp(68px,9vw,128px);
-      line-height: .86;
-      letter-spacing: -.055em;
-    }
-    .hero h1 span {
-      display: block;
-      color: transparent;
-      -webkit-text-stroke: 1.5px var(--sky2);
-      text-shadow: 0 0 40px rgba(53,174,232,.12);
-    }
-    .hero-copy {
-      max-width: 540px;
-      margin: 28px 0 34px;
-      color: #bed0d8;
-      font-size: 18px;
-      line-height: 1.7;
-    }
-    .hero-actions { display: flex; gap: 12px; }
-    .btn {
-      height: 54px;
-      padding: 0 22px;
-      border-radius: 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 13px;
-      font-weight: 700;
-      font-size: 14px;
-      border: 1px solid rgba(255,255,255,.12);
-      transition: .25s;
-    }
-    .btn-primary {
-      background: var(--sky);
-      color: #061720;
-      box-shadow: 0 14px 38px rgba(53,174,232,.24);
-    }
-    .btn-primary:hover { transform: translateY(-3px); background: #64c5ef; }
-    .btn-glass {
-      background: rgba(255,255,255,.07);
-      backdrop-filter: blur(12px);
-    }
-    .btn-glass:hover { background: rgba(255,255,255,.12); transform: translateY(-3px); }
-
-    .ticker {
-      position: absolute;
-      z-index: 3;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 74px;
-      border-top: 1px solid var(--line);
-      background: rgba(7,19,29,.74);
-      backdrop-filter: blur(14px);
-    }
-    .ticker-inner {
-      height: 100%;
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      align-items: center;
-    }
-    .ticker-item {
-      height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-right: 1px solid var(--line);
-    }
-    .ticker-item:last-child { border: 0; }
-    .ticker-item strong {
-      font-family: Oswald, sans-serif;
-      font-size: 23px;
-      color: var(--sky2);
-      margin-right: 10px;
-    }
-    .ticker-item span {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: .12em;
-      color: #b7c8cf;
-    }
-
-    .section { padding: 120px 0; }
-    .intro { background: var(--paper); color: var(--ink); }
-    .intro-grid {
-      display: grid;
-      grid-template-columns: .82fr 1.18fr;
-      gap: 85px;
-      align-items: center;
-    }
-    .photo-shell { position: relative; }
-    .photo-shell:before {
-      content: "";
-      position: absolute;
-      inset: -14px 14px 14px -14px;
-      border: 1px solid rgba(53,174,232,.28);
-      border-radius: 28px;
-    }
-    .photo-shell img {
-      position: relative;
-      height: 520px;
-      object-fit: cover;
-      border-radius: 24px;
-      filter: saturate(.78) contrast(1.05);
-    }
-    .photo-tag {
-      position: absolute;
-      right: -28px;
-      bottom: -28px;
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      background: rgba(8,27,39,.88);
-      border: 1px solid rgba(255,255,255,.15);
-      color: white;
-      box-shadow: 0 22px 50px rgba(7,22,32,.24);
-      backdrop-filter: blur(12px);
-    }
-    .photo-tag strong {
-      font-family: Oswald, sans-serif;
-      font-size: 42px;
-      display: block;
-      color: var(--sky2);
-    }
-    .photo-tag span {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: .14em;
-    }
-    .eyebrow {
-      margin-bottom: 14px;
-      text-transform: uppercase;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .2em;
-      color: #1685b8;
-    }
-    .intro h2,.club h2,.gallery h2,.contact h2 {
-      font-size: clamp(46px,6vw,76px);
-      line-height: .95;
-      letter-spacing: -.035em;
-    }
-    .intro-copy {
-      margin: 28px 0 30px;
-      font-size: 17px;
-      line-height: 1.8;
-      color: #5a6b73;
-    }
-    .feature-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .feature {
-      padding: 18px;
-      border: 1px solid #d9e5ea;
-      border-radius: 16px;
-      background: rgba(255,255,255,.58);
-    }
-    .feature b {
-      display: block;
-      font-family: Oswald, sans-serif;
-      font-size: 17px;
-      text-transform: uppercase;
-    }
-    .feature span { font-size: 13px; color: #72838b; }
-
-    .club {
-      position: relative;
-      background: #0b202d;
-      overflow: hidden;
-    }
-    .club:before {
-      content: "";
-      position: absolute;
-      width: 500px;
-      height: 500px;
-      right: -180px;
-      top: -240px;
-      border-radius: 50%;
-      background: rgba(53,174,232,.12);
-      filter: blur(20px);
-    }
-    .club-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 70px;
-      align-items: center;
-    }
-    .club-copy p {
-      max-width: 540px;
-      margin: 24px 0 34px;
-      color: #adc0c8;
-      font-size: 17px;
-      line-height: 1.8;
-    }
-    .club-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .glass-card {
-      min-height: 230px;
-      padding: 26px;
-      border: 1px solid rgba(172,218,239,.14);
-      border-radius: 22px;
-      background: linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
-      box-shadow: inset 0 1px rgba(255,255,255,.12),0 24px 70px rgba(0,0,0,.12);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: .35s;
-    }
-    .glass-card:nth-child(2) { transform: translateY(34px); }
-    .glass-card:hover { transform: translateY(-8px); border-color: rgba(142,216,247,.38); }
-    .glass-card:nth-child(2):hover { transform: translateY(26px); }
-    .glass-card .num { font-family: Oswald, sans-serif; font-size: 48px; color: var(--sky2); line-height: 1; }
-    .glass-card h3 { margin: 50px 0 8px; font-size: 19px; }
-    .glass-card p { margin: 0; color: #9fb3bc; font-size: 13px; line-height: 1.6; }
-
-    .gallery { background: #07131d; }
-    .gallery-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      margin-bottom: 38px;
-    }
-    .gallery-top p { max-width: 400px; color: #9fb3bc; }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: 1.35fr .65fr;
-      grid-template-rows: 260px 260px;
-      gap: 14px;
-    }
-    .gallery-item {
-      position: relative;
-      overflow: hidden;
-      border-radius: 20px;
-      border: 1px solid rgba(255,255,255,.08);
-      background: #102b3a;
-      margin: 0;
-    }
-    .gallery-item:first-child { grid-row: 1/3; }
-    .gallery-item img {
-      height: 100%;
-      object-fit: cover;
-      filter: saturate(.75) contrast(1.08);
-      transition: .7s;
-    }
-    .gallery-item:hover img { transform: scale(1.045); filter: saturate(.95); }
-    .gallery-item:after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(0deg,rgba(5,16,24,.72),transparent 55%);
-    }
-    .gallery-caption {
-      position: absolute;
-      z-index: 2;
-      left: 22px;
-      bottom: 18px;
-      font-family: Oswald, sans-serif;
-      text-transform: uppercase;
-      font-size: 15px;
-      letter-spacing: .05em;
-    }
-
-    .contact {
-      padding: 100px 0;
-      background: linear-gradient(135deg,#102f40,#091923);
-    }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-    }
-    .contact-main {
-      position: relative;
-      min-height: 390px;
-      padding: 50px;
-      border-radius: 26px;
-      border: 1px solid rgba(172,218,239,.16);
-      overflow: hidden;
-      background: linear-gradient(135deg,rgba(53,174,232,.16),rgba(255,255,255,.03));
-      backdrop-filter: blur(14px);
-    }
-    .contact-main:after {
-      content: "A";
-      position: absolute;
-      right: -15px;
-      bottom: -90px;
-      font-family: Oswald, sans-serif;
-      font-size: 360px;
-      font-weight: 700;
-      color: rgba(142,216,247,.035);
-    }
-    .contact-main p { max-width: 520px; color: #b0c1c8; }
-    .contact-actions {
-      position: absolute;
-      z-index: 2;
-      left: 50px;
-      bottom: 50px;
-      display: flex;
-      gap: 10px;
-    }
-    .contact-info { display: grid; gap: 14px; }
-    .info-card {
-      padding: 24px 26px;
-      border: 1px solid rgba(172,218,239,.13);
-      border-radius: 18px;
-      background: rgba(255,255,255,.055);
-      backdrop-filter: blur(12px);
-    }
-    .info-card span {
-      display: block;
-      color: var(--sky2);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: .18em;
-      margin-bottom: 7px;
-    }
-    .info-card strong { font-size: 16px; }
-    .info-card a:hover { color: var(--sky2); }
-
-    .footer {
-      padding: 28px 0;
-      border-top: 1px solid var(--line);
-      background: #061018;
-    }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #8299a4;
-      font-size: 12px;
-    }
-    .footer-brand { color: white; }
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
-    }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    @media (max-width:850px) {
-      .wrap { width: min(100% - 32px,1160px); }
-      .navlinks > a:not(.nav-social) { display: none; }
-      .navlinks { gap: 0; }
-      .nav-social { font-size: 12px; padding: 10px 12px; }
-      .hero { min-height: 680px; }
-      .hero h1 { font-size: clamp(58px,18vw,92px); }
-      .hero-copy { font-size: 16px; }
-      .ticker-item span { display: none; }
-      .ticker-item strong { margin: 0; }
-      .intro-grid,.club-grid,.contact-grid { grid-template-columns: 1fr; }
-      .intro-grid { gap: 70px; }
-      .photo-shell img { height: 420px; }
-      .photo-tag { width: 140px; height: 140px; }
-      .section { padding: 82px 0; }
-      .club-grid { gap: 50px; }
-      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 360px 220px; }
-      .gallery-item:first-child { grid-column: 1/3; grid-row: auto; }
-      .gallery-top { display: block; }
-      .gallery-top p { margin-bottom: 0; }
-      .contact-main { min-height: 360px; padding: 34px; }
-      .contact-actions { left: 34px; bottom: 34px; }
-      .footer-inner { gap: 20px; }
-      .club-cards { margin-bottom: 20px; }
-    }
-
-    @media (max-width:560px) {
-      .wrap { width: min(100% - 24px,1160px); }
-      .nav { top: 8px; }
-      .nav-inner { height: 64px; border-radius: 18px; }
-      .brand-mark { width: 42px; height: 42px; }
-      .brand-name { font-size: 14px; }
-      .nav-social span { display: none; }
-      .hero { min-height: 700px; }
-      .hero-content { padding-top: 40px; }
-      .hero h1 { font-size: 58px; }
-      .hero-copy { max-width: 330px; }
-      .hero-actions { flex-direction: column; width: min(100%,280px); }
-      .ticker { height: 62px; }
-      .ticker-inner { grid-template-columns: repeat(3,1fr); }
-      .ticker-item strong { font-size: 16px; }
-      .photo-shell img { height: 350px; }
-      .photo-tag { right: -4px; bottom: -44px; width: 120px; height: 120px; }
-      .photo-tag strong { font-size: 34px; }
-      .feature-list,.club-cards { grid-template-columns: 1fr; }
-      .club-cards .glass-card:nth-child(2) { transform: none; }
-      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: 340px 220px 220px; }
-      .gallery-item:first-child { grid-column: auto; }
-      .contact-main { min-height: 430px; }
-      .contact-actions { flex-direction: column; }
-      .footer-inner { align-items: flex-start; flex-direction: column; }
-      .intro h2,.club h2,.gallery h2,.contact h2 { font-size: 43px; }
-    }
-
-    @media (prefers-reduced-motion:reduce) {
-      html { scroll-behavior: auto; }
-      .hero-bg { animation: none; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-    }
+    :root{--sky:#35aee8;--ice:#8ed8f7;--ink:#07131d;--deep:#091923;--paper:#edf4f7;--white:#f7fbfd;--muted:#9db2bd;--line:rgba(172,218,239,.16)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;overflow-x:hidden;background:var(--ink);color:var(--white);font-family:"DM Sans",sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}img{display:block;width:100%}.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+    .grain{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E")}
+    .nav{position:fixed;z-index:15;top:16px;left:0;width:100%;transition:.3s}.nav.scrolled{top:7px}.nav-inner{height:72px;padding:0 18px 0 12px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:22px;background:rgba(7,19,29,.72);box-shadow:0 18px 60px #0003;backdrop-filter:blur(18px) saturate(140%)}
+    .brand{display:flex;align-items:center;gap:11px}.crest{width:48px;height:52px;filter:drop-shadow(0 6px 12px #0005);transition:transform .3s}.brand:hover .crest{transform:rotate(-5deg) scale(1.05)}.brand-name{font-family:Oswald,sans-serif;font-size:17px;letter-spacing:.08em;line-height:.95}.brand-name small{display:block;margin-top:6px;color:var(--ice);font-family:"DM Sans",sans-serif;font-size:9px;letter-spacing:.28em}
+    .navlinks{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:600}.navlinks>a:not(.nav-social){color:#d9e7ed;transition:.2s}.navlinks>a:hover{color:var(--ice)}.nav-social{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid #8ed8f744;border-radius:999px;background:#35aee81f}
+    .hero{position:relative;min-height:750px;height:100svh;display:flex;align-items:center;overflow:hidden;background:#07131d}.hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,#051018f5 0%,#071620d9 43%,#07162040 80%),linear-gradient(0deg,var(--ink),transparent 30%),url("https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1800&q=88") center 42%/cover no-repeat;animation:heroZoom 18s ease-out forwards}.hero:after{content:"";position:absolute;left:-10%;bottom:-25%;width:65%;height:55%;background:radial-gradient(ellipse,#35aee829,transparent 66%);filter:blur(20px)}@keyframes heroZoom{to{transform:scale(1)}}
+    .hero-content{position:relative;z-index:2;padding-top:80px}.kicker{display:flex;align-items:center;gap:12px;margin-bottom:22px;color:var(--ice);font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}.kicker:before{content:"";width:42px;height:1px;background:var(--sky)}h1,h2,h3{margin:0;font-family:Oswald,sans-serif;text-transform:uppercase}.hero h1{max-width:820px;font-size:clamp(68px,9vw,128px);line-height:.86;letter-spacing:-.055em}.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ice);text-shadow:0 0 40px #35aee81f}.hero-copy{max-width:540px;margin:28px 0 34px;color:#bed0d8;font-size:18px;line-height:1.7}.hero-actions{display:flex;gap:12px}.btn{min-height:52px;padding:0 21px;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;gap:11px;font-size:14px;font-weight:700;border:1px solid #ffffff20;transition:.25s}.btn-primary{background:var(--sky);color:#061720;box-shadow:0 14px 38px #35aee83d}.btn-primary:hover,.btn-glass:hover{transform:translateY(-3px)}.btn-primary:hover{background:#64c5ef}.btn-glass{background:#ffffff12;backdrop-filter:blur(12px)}
+    .ticker{position:absolute;z-index:3;bottom:0;left:0;width:100%;height:74px;border-top:1px solid var(--line);background:#07131dbc;backdrop-filter:blur(14px)}.ticker-inner{height:100%;display:grid;grid-template-columns:repeat(3,1fr);align-items:center}.ticker-item{height:38px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line)}.ticker-item:last-child{border:0}.ticker-item strong{margin-right:10px;color:var(--ice);font:23px Oswald,sans-serif}.ticker-item span{color:#b7c8cf;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+    .section{padding:112px 0}.intro{background:var(--paper);color:var(--ink)}.intro-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:82px;align-items:center}.photo-shell{position:relative}.photo-shell:before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid #35aee84a;border-radius:28px}.photo-shell img{position:relative;height:510px;object-fit:cover;border-radius:24px;filter:saturate(.78) contrast(1.05)}.photo-tag{position:absolute;right:-25px;bottom:-25px;width:160px;height:160px;border-radius:50%;display:grid;place-items:center;text-align:center;background:#081b39e8;border:1px solid #ffffff26;box-shadow:0 22px 50px #0716203d;backdrop-filter:blur(12px)}.photo-tag strong{display:block;color:var(--ice);font:42px Oswald,sans-serif}.photo-tag span{font-size:11px;letter-spacing:.14em;text-transform:uppercase}.eyebrow{margin-bottom:14px;color:#1685b8;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.intro h2,.club h2,.gallery h2,.contact h2{font-size:clamp(46px,6vw,76px);line-height:.95;letter-spacing:-.035em}.intro-copy{margin:28px 0 30px;color:#5a6b73;font-size:17px;line-height:1.8}.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.feature{padding:18px;border:1px solid #d9e5ea;border-radius:16px;background:#ffffff94}.feature b{display:block;font:17px Oswald,sans-serif;text-transform:uppercase}.feature span{color:#72838b;font-size:13px}
+    .club{position:relative;overflow:hidden;background:#0b202d}.club:before{content:"";position:absolute;width:500px;height:500px;right:-180px;top:-240px;border-radius:50%;background:#35aee81f;filter:blur(20px)}.club-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.club-copy p{max-width:540px;margin:24px 0 32px;color:#adc0c8;font-size:17px;line-height:1.8}.club-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.glass-card{min-height:230px;padding:25px;border:1px solid #acdaef24;border-radius:22px;background:linear-gradient(145deg,#ffffff17,#ffffff06);box-shadow:inset 0 1px #ffffff1f,0 24px 70px #0002;backdrop-filter:blur(14px);transition:.35s}.glass-card:nth-child(2){transform:translateY(30px)}.glass-card:hover{transform:translateY(-7px);border-color:#8ed8f760}.glass-card:nth-child(2):hover{transform:translateY(23px)}.glass-card .num{color:var(--ice);font:48px Oswald,sans-serif;line-height:1}.glass-card h3{margin:48px 0 8px;font-size:19px}.glass-card p{margin:0;color:#9fb3bc;font-size:13px}
+    .gallery{background:#07131d}.gallery-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px}.gallery-top p{max-width:400px;color:#9fb3bc}.gallery-grid{display:grid;grid-template-columns:1.35fr .65fr;grid-template-rows:250px 250px;gap:14px}.gallery-item{position:relative;overflow:hidden;margin:0;border:1px solid #ffffff14;border-radius:20px;background:#102b3a}.gallery-item:first-child{grid-row:1/3}.gallery-item img{height:100%;object-fit:cover;filter:saturate(.75) contrast(1.08);transition:.7s}.gallery-item:hover img{transform:scale(1.045);filter:saturate(.95)}.gallery-item:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#051018c7,transparent 65%);pointer-events:none}.gallery-link{position:absolute;z-index:2;inset:0;display:flex;align-items:end;justify-content:space-between;padding:20px;font:17px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.05em}.gallery-link span:last-child{font-family:"DM Sans",sans-serif;font-size:14px}.gallery-note{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:20px;padding:17px 20px;border:1px solid var(--line);border-radius:16px;background:#ffffff08;color:#b9c9d0;font-size:14px}.gallery-note a{color:var(--ice);font-weight:700}.gallery-note a:hover{text-decoration:underline}
+    .contact{padding:96px 0;background:linear-gradient(135deg,#102f40,#091923)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.contact-main{position:relative;min-height:370px;padding:44px;border:1px solid #acdaef29;border-radius:26px;overflow:hidden;background:linear-gradient(135deg,#35aee829,#ffffff08);backdrop-filter:blur(14px)}.contact-main:after{content:"A";position:absolute;right:-15px;bottom:-90px;color:#8ed8f708;font:700 360px Oswald,sans-serif}.contact-main p{max-width:520px;color:#b0c1c8}.contact-actions{position:absolute;z-index:2;left:44px;bottom:42px;display:flex;gap:10px}.contact-info{display:grid;gap:14px}.info-card{padding:23px 25px;border:1px solid #acdaef22;border-radius:18px;background:#ffffff0e;backdrop-filter:blur(12px)}.info-card span{display:block;margin-bottom:7px;color:var(--ice);font-size:10px;letter-spacing:.18em;text-transform:uppercase}.info-card strong{font-size:16px}.info-card a:hover{color:var(--ice)}
+    .footer{padding:26px 0;border-top:1px solid var(--line);background:#061018}.footer-inner{display:flex;justify-content:space-between;align-items:center;color:#8299a4;font-size:12px}.footer-social{color:var(--ice);font-weight:700}.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:850px){.wrap{width:min(100% - 32px,1160px)}.navlinks>a:not(.nav-social){display:none}.navlinks{gap:0}.hero{min-height:680px}.hero h1{font-size:clamp(58px,18vw,92px)}.hero-copy{font-size:16px}.ticker-item span{display:none}.ticker-item strong{margin:0}.intro-grid,.club-grid,.contact-grid{grid-template-columns:1fr}.intro-grid{gap:65px}.photo-shell img{height:420px}.photo-tag{width:140px;height:140px}.section{padding:82px 0}.club-grid{gap:44px}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:340px 210px}.gallery-item:first-child{grid-column:1/3;grid-row:auto}.gallery-top{display:block}.contact-main{min-height:350px}.footer-inner{gap:18px}.club-cards{margin-bottom:20px}}
+    @media(max-width:560px){.wrap{width:min(100% - 24px,1160px)}.nav{top:8px}.nav-inner{height:64px;border-radius:18px}.crest{width:42px;height:46px}.brand-name{font-size:14px}.nav-social span{display:none}.hero{min-height:700px}.hero-content{padding-top:40px}.hero h1{font-size:58px}.hero-copy{max-width:330px}.hero-actions{flex-direction:column;width:min(100%,280px)}.ticker{height:62px}.ticker-item strong{font-size:16px}.photo-shell img{height:340px}.photo-tag{right:-4px;bottom:-38px;width:115px;height:115px}.photo-tag strong{font-size:32px}.feature-list,.club-cards{grid-template-columns:1fr}.club-cards .glass-card:nth-child(2){transform:none}.gallery-grid{grid-template-columns:1fr;grid-template-rows:320px 210px 210px}.gallery-item:first-child{grid-column:auto}.gallery-note{align-items:flex-start;flex-direction:column}.contact-main{min-height:420px;padding:30px}.contact-actions{left:30px;bottom:30px;flex-direction:column}.footer-inner{align-items:flex-start;flex-direction:column}.intro h2,.club h2,.gallery h2,.contact h2{font-size:43px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-bg{animation:none}.reveal{opacity:1;transform:none;transition:none}}
   </style>
 </head>
 <body>
-  <div class="grain"></div>
-  <header class="nav" id="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#inicio" aria-label="Inicio">
-        <span class="brand-mark">
-          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <circle cx="32" cy="32" r="27" stroke="#8ed8f7" stroke-width="3"/>
-            <path d="M32 8v48M8 32h48" stroke="#f7fbfd" stroke-width="2"/>
-            <path d="m32 15 6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2 6-12Z" fill="#35aee8" fill-opacity=".9"/>
-          </svg>
-        </span>
-        <span class="brand-name">ARGENTINO<small>DE MATADEROS</small></span>
-      </a>
-      <nav class="navlinks" aria-label="Navegación principal">
-        <a href="#club">El club</a>
-        <a href="#historia">Historia</a>
-        <a href="#galeria">Momentos</a>
-        <a class="nav-social" href="https://www.instagram.com/clubsocialydeportivoargentino/" target="_blank" rel="noopener noreferrer"><span>Instagram</span> ↗</a>
-      </nav>
-    </div>
-  </header>
-
+  <div class="grain" aria-hidden="true"></div>
+  <header class="nav" id="nav"><div class="wrap nav-inner">
+    <a class="brand" href="#inicio" aria-label="Argentino de Mataderos, inicio">
+      <svg class="crest" viewBox="0 0 72 80" role="img" aria-label="Distintivo gráfico celeste y blanco de Argentino de Mataderos">
+        <path d="M7 6h58v42L36 74 7 48z" fill="#0c2b3c" stroke="#8ed8f7" stroke-width="3"/>
+        <path d="M14 13h44v32L36 65 14 45z" fill="#102f43" stroke="#f7fbfd" stroke-width="1.5"/>
+        <path d="M36 15v43M15 30h42" stroke="#8ed8f7" stroke-width="5"/>
+        <circle cx="36" cy="35" r="10" fill="#f7fbfd" stroke="#35aee8" stroke-width="2"/>
+        <text x="36" y="39" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="800" fill="#0b2637">A</text>
+        <text x="36" y="55" text-anchor="middle" font-size="6" font-family="sans-serif" font-weight="700" letter-spacing="1" fill="#f7fbfd">1932</text>
+      </svg>
+      <span class="brand-name">ARGENTINO<small>DE MATADEROS</small></span>
+    </a>
+    <nav class="navlinks" aria-label="Navegación principal"><a href="#club">El club</a><a href="#historia">Identidad</a><a href="#galeria">Fotos</a><a class="nav-social" href="https://www.instagram.com/clubsocialydeportivoargentino/" target="_blank" rel="noopener noreferrer"><span>Instagram</span> ↗</a></nav>
+  </div></header>
   <main>
-    <section class="hero" id="inicio">
-      <div class="hero-bg"></div>
-      <div class="wrap hero-content reveal">
-        <div class="kicker">Mataderos · Buenos Aires</div>
-        <h1>Pasión de barrio.<span>Corazón celeste.</span></h1>
-        <p class="hero-copy">Un club con identidad propia, donde el deporte, la historia y la comunidad se encuentran en el corazón de Mataderos.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#club">Conocé el club <span>↓</span></a>
-          <a class="btn btn-glass" href="https://www.google.com/maps/search/?api=1&query=Albari%C3%B1o+2253+Buenos+Aires" target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a>
-        </div>
-      </div>
-      <div class="ticker">
-        <div class="wrap ticker-inner">
-          <div class="ticker-item"><strong>1932</strong><span>Fundado en el barrio</span></div>
-          <div class="ticker-item"><strong>1932+</strong><span>Años de historia</span></div>
-          <div class="ticker-item"><strong>MAT</strong><span>Orgullo barrial</span></div>
-        </div>
-      </div>
-    </section>
+    <section class="hero" id="inicio"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-content reveal">
+      <div class="kicker">Mataderos · Buenos Aires</div><h1>Pasión de barrio.<span>Corazón celeste.</span></h1>
+      <p class="hero-copy">Un club con identidad propia, donde el deporte, la historia y la comunidad se encuentran en el corazón de Mataderos.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#club">Conocé el club ↓</a><a class="btn btn-glass" href="https://www.google.com/maps/search/?api=1&query=Albari%C3%B1o+2253+Mataderos+Buenos+Aires" target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a></div>
+    </div><div class="ticker"><div class="wrap ticker-inner"><div class="ticker-item"><strong>1932</strong><span>Historia de barrio</span></div><div class="ticker-item"><strong>CSDA</strong><span>Celeste y blanco</span></div><div class="ticker-item"><strong>MAT</strong><span>Orgullo barrial</span></div></div></div></section>
 
-    <section class="section intro" id="club">
-      <div class="wrap intro-grid">
-        <div class="photo-shell reveal">
-          <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=900&q=85" alt="Fútbol barrial" loading="lazy">
-          <div class="photo-tag"><div><strong>1932</strong><span>Orgullo de<br>Mataderos</span></div></div>
-        </div>
-        <div class="reveal">
-          <div class="eyebrow">Nuestro club</div>
-          <h2>Más que una cancha.</h2>
-          <p class="intro-copy">El Club Social y Deportivo Argentino es parte de la vida de Mataderos: un punto de encuentro para compartir deporte, cultura y vínculos que pasan de generación en generación.</p>
-          <div class="feature-list">
-            <div class="feature"><b>Fútbol</b><span>Deporte y pertenencia</span></div>
-            <div class="feature"><b>Actividad social</b><span>Encuentro comunitario</span></div>
-            <div class="feature"><b>Mataderos</b><span>Albariño 2253</span></div>
-            <div class="feature"><b>Infancia</b><span>Formación en equipo</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section club" id="historia">
-      <div class="wrap club-grid">
-        <div class="club-copy reveal">
-          <div class="eyebrow">La esencia</div>
-          <h2>Argentino se vive en equipo.</h2>
-          <p>La historia se construye todos los días: en una práctica, en una reunión de socios, en una tribuna compartida y en cada persona que elige pertenecer.</p>
-          <a class="btn btn-glass" href="https://www.instagram.com/clubsocialydeportivoargentino/" target="_blank" rel="noopener noreferrer">Seguinos en Instagram ↗</a>
-        </div>
-        <div class="club-cards reveal">
-          <article class="glass-card"><div class="num">01</div><h3>Pertenencia</h3><p>El club como espacio de encuentro y vínculo barrial.</p></article>
-          <article class="glass-card"><div class="num">02</div><h3>Identidad</h3><p>Celeste y blanco, historia y orgullo compartido.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section gallery" id="galeria">
-      <div class="wrap">
-        <div class="gallery-top reveal">
-          <div><div class="eyebrow">En imágenes</div><h2>La pelota se siente en casa.</h2></div>
-          <p>Momentos que muestran la pasión deportiva y el pulso cotidiano del fútbol argentino.</p>
-        </div>
-        <div class="gallery-grid reveal">
-          <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1553778263-73a83bab9b0c?auto=format&fit=crop&w=1200&q=85" alt="Jugadores de fútbol en la cancha" loading="lazy"><figcaption class="gallery-caption">Dentro de la cancha</figcaption></figure>
-          <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1434648957308-5e6a859697e8?auto=format&fit=crop&w=700&q=85" alt="Pelota de fútbol" loading="lazy"><figcaption class="gallery-caption">Pasión</figcaption></figure>
-          <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=85" alt="Estadio de fútbol" loading="lazy"><figcaption class="gallery-caption">Bajo las luces</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="visitanos">
-      <div class="wrap contact-grid">
-        <div class="contact-main reveal">
-          <div class="eyebrow">Encontranos</div>
-          <h2>El barrio también se vive en el club.</h2>
-          <p>Acercate a la sede y acercate a una comunidad con historia, deporte y mucho corazón.</p>
-          <div class="contact-actions">
-            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Albari%C3%B1o+2253+Mataderos+Buenos+Aires" target="_blank" rel="noopener noreferrer">Abrir en Maps ↗</a>
-            <a class="btn btn-glass" href="tel:+541146822045">4682-2045</a>
-          </div>
-        </div>
-        <div class="contact-info reveal">
-          <div class="info-card"><span>Dirección</span><strong>Albariño 2253 · Mataderos, CABA</strong></div>
-          <div class="info-card"><span>Teléfono</span><a href="tel:+541146822045"><strong>4682-2045</strong></a></div>
-          <div class="info-card"><span>Instagram</span><a href="https://www.instagram.com/clubsocialydeportivoargentino/" target="_blank" rel="noopener noreferrer"><strong>@clubsocialydeportivoargentino ↗</strong></a></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <a class="brand footer-brand" href="#inicio">
-        <span class="brand-mark">A</span>
-        <span class="brand-name">ARGENTINO<small>DE MATADEROS</small></span>
+    <section class="section intro" id="club"><div class="wrap intro-grid">
+      <a class="photo-shell reveal" href="https://www.instagram.com/clubsocialydeportivoargentino/" target="_blank" rel="noopener noreferrer" aria-label="Abrir fotos y publicaciones del club en Instagram">
+        <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=900&q=85" alt="Escena de fútbol; abrí el Instagram del club para ver fotos propias" loading="lazy">
+        <span class="photo-tag"><span><strong>1932</strong><span>Argentino<br>Mataderos</span></span></span>
       </a>
-      <span>Club Social y Deportivo · Mataderos, Buenos Aires</span>
-    </div>
-  </footer>
+      <div class="reveal"><div class="eyebrow">Nuestro club</div><h2>Más que una cancha.</h2><p class="intro-copy">El Club Social y Deportivo Argentino es parte de la vida de Mataderos: un punto de encuentro para compartir deporte, cultura y vínculos que pasan de generación en generación.</p>
+        <div class="feature-list"><div class="feature"><b>Fútbol</b><span>Deporte y pertenencia</span></div><div class="feature"><b>Vida social</b><span>Encuentro comunitario</span></div><div class="feature"><b>Mataderos</b><span>Albariño 2253</span></div><div class="feature"><b>Identidad</b><span>Celeste y blanco</span></div></div>
+        <p><a class="footer-social" href="https://www.instagram.com/clubsocialydeportivoargentino/" target="_blank" rel="noopener noreferrer">Ver las fotos reales del club en Instagram ↗</a></p>
+      </div>
+    </div></section>
 
+    <section class="section club" id="historia"><div class="wrap club-grid">
+      <div class="club-copy reveal"><div class="eyebrow">La esencia</div><h2>Argentino se vive en equipo.</h2><p>La historia se construye todos los días: en una práctica, en una reunión de socios y en cada persona que elige pertenecer. El escudo de esta página es una interpretación gráfica para el diseño, no reemplaza el escudo oficial del club.</p><a class="btn btn-glass" href="https://www.instagram.com/clubsocialydeportivoargentino/" target="_blank" rel="noopener noreferrer">Conocé al club en Instagram ↗</a></div>
+      <div class="club-cards reveal"><article class="glass-card"><div class="num">01</div><h3>Pertenencia</h3><p>El club como espacio de encuentro y vínculo barrial.</p></article><article class="glass-card"><div class="num">02</div><h3>Identidad</h3><p>Celeste y blanco, historia y orgullo compartido.</p></article></div>
+    </div></section>
+
+    <section class="section gallery" id="galeria"><div class="wrap"><div class="gallery-top reveal"><div><div class="eyebrow">La vida del club</div><h2>Una pasión que se comparte.</h2></div><p>Las imágenes de esta maqueta son ilustrativas. Para ver fotos actuales y auténticas del club, entrá a su perfil.</p></div>
+      <div class="gallery-grid reveal">
+        <a class="gallery-item" href="https://www.instagram.com/clubsocialydeportivoargentino/" target="_blank" rel="noopener noreferrer" aria-label="Ver publicaciones del club en Instagram"><img src="https://images.unsplash.com/photo-1553778263-73a83bab9b0c?auto=format&fit=crop&w=1200&q=85" alt="Imagen ilustrativa de fútbol. Click para ver el Instagram del club" loading="lazy"><span class="gallery-link">Publicaciones del club <span>↗</span></span></a>
+        <a class="gallery-item" href="https://www.instagram.com/clubsocialydeportivoargentino/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram del club"><img src="https://images.unsplash.com/photo-1434648957308-5e6a859697e8?auto=format&fit=crop&w=700&q=85" alt="Imagen ilustrativa de una pelota de fútbol" loading="lazy"><span class="gallery-link">Seguí al club <span>↗</span></span></a>
+        <a class="gallery-item" href="https://www.instagram.com/clubsocialydeportivoargentino/" target="_blank" rel="noopener noreferrer" aria-label="Ver fotos auténticas del club en Instagram"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=85" alt="Imagen ilustrativa de un estadio de fútbol" loading="lazy"><span class="gallery-link">Fotos auténticas <span>↗</span></span></a>
+      </div>
+      <div class="gallery-note"><span>¿Querés ver el escudo y las fotos oficiales?</span><a href="https://www.instagram.com/clubsocialydeportivoargentino/" target="_blank" rel="noopener noreferrer">Ir al Instagram del club ↗</a></div>
+    </div></section>
+
+    <section class="contact" id="visitanos"><div class="wrap contact-grid">
+      <div class="contact-main reveal"><div class="eyebrow">Encontranos</div><h2>El barrio también se vive en el club.</h2><p>Acercate a la sede y conocé una comunidad con historia, deporte y mucho corazón.</p><div class="contact-actions"><a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Albari%C3%B1o+2253+Mataderos+Buenos+Aires" target="_blank" rel="noopener noreferrer">Abrir ubicación en Maps ↗</a><a class="btn btn-glass" href="tel:+541146822045">Llamar</a></div></div>
+      <div class="contact-info reveal"><div class="info-card"><span>Dirección · click para navegar</span><a href="https://www.google.com/maps/search/?api=1&query=Albari%C3%B1o+2253+Mataderos+Buenos+Aires" target="_blank" rel="noopener noreferrer"><strong>Albariño 2253 · Mataderos, CABA ↗</strong></a></div><div class="info-card"><span>Teléfono · click para llamar</span><a href="tel:+541146822045"><strong>4682-2045 ↗</strong></a></div><div class="info-card"><span>Instagram · click para abrir</span><a href="https://www.instagram.com/clubsocialydeportivoargentino/" target="_blank" rel="noopener noreferrer"><strong>@clubsocialydeportivoargentino ↗</strong></a></div></div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#inicio"><svg class="crest" viewBox="0 0 72 80" aria-hidden="true"><path d="M7 6h58v42L36 74 7 48z" fill="#0c2b3c" stroke="#8ed8f7" stroke-width="3"/><path d="M36 13v48M14 30h44" stroke="#8ed8f7" stroke-width="5"/><text x="36" y="40" text-anchor="middle" font-size="18" font-family="sans-serif" font-weight="bold" fill="white">A</text></svg><span class="brand-name">ARGENTINO<small>DE MATADEROS</small></span></a><span>Club Social y Deportivo · Mataderos, Buenos Aires</span><a class="footer-social" href="https://www.instagram.com/clubsocialydeportivoargentino/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></footer>
   <script>
     "use strict";
-
-    const nav = document.getElementById("nav");
-    const updateNav = () => nav.classList.toggle("scrolled", window.scrollY > 30);
-    window.addEventListener("scroll", updateNav, { passive: true });
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-
-      document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
-    } else {
-      document.querySelectorAll(".reveal").forEach((element) => element.classList.add("visible"));
+    const nav=document.getElementById("nav");
+    window.addEventListener("scroll",()=>nav.classList.toggle("scrolled",window.scrollY>30),{passive:true});
+    if("IntersectionObserver" in window){
+      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}
+      }),{threshold:.12});
+      document.querySelectorAll(".reveal").forEach(element=>observer.observe(element));
+    }else{
+      document.querySelectorAll(".reveal").forEach(element=>element.classList.add("visible"));
     }
-
-    document.querySelectorAll('a[href^="#"]').forEach((link) => {
-      link.addEventListener("click", (event) => {
-        const target = document.querySelector(link.getAttribute("href"));
-        if (target) {
-          event.preventDefault();
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      });
-    });
+    document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener("click",event=>{
+      const target=document.querySelector(link.getAttribute("href"));
+      if(target){event.preventDefault();target.scrollIntoView({behavior:"smooth",block:"start"});}
+    }));
   </script>
 </body>
 </html>
